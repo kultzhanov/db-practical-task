@@ -1,0 +1,38 @@
+BEGIN
+                                                                                   QUERY PLAN                                                                                   
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=2402.26..2402.44 rows=73 width=12) (actual time=2.984..2.986 rows=72 loops=1)
+   Sort Key: placed_at
+   Sort Method: quicksort  Memory: 27kB
+   Buffers: shared hit=653
+   ->  Seq Scan on orders  (cost=0.00..2400.00 rows=73 width=12) (actual time=1.230..2.976 rows=72 loops=1)
+         Filter: ((placed_at >= '2025-11-01 00:00:00'::timestamp without time zone) AND (placed_at < '2025-11-02 00:00:00'::timestamp without time zone) AND (customer_id = 1))
+         Rows Removed by Filter: 99928
+         Buffers: shared hit=650
+ Planning:
+   Buffers: shared hit=83
+ Planning Time: 0.116 ms
+ Execution Time: 2.997 ms
+(12 rows)
+
+CREATE INDEX
+                                                                                        QUERY PLAN                                                                                        
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=219.97..220.15 rows=73 width=12) (actual time=0.022..0.023 rows=72 loops=1)
+   Sort Key: placed_at
+   Sort Method: quicksort  Memory: 27kB
+   Buffers: shared hit=2 read=4
+   ->  Bitmap Heap Scan on orders  (cost=5.35..217.71 rows=73 width=12) (actual time=0.016..0.019 rows=72 loops=1)
+         Recheck Cond: ((customer_id = 1) AND (placed_at >= '2025-11-01 00:00:00'::timestamp without time zone) AND (placed_at < '2025-11-02 00:00:00'::timestamp without time zone))
+         Heap Blocks: exact=2
+         Buffers: shared hit=2 read=4
+         ->  Bitmap Index Scan on orders_customer_placed_idx  (cost=0.00..5.33 rows=73 width=0) (actual time=0.013..0.013 rows=72 loops=1)
+               Index Cond: ((customer_id = 1) AND (placed_at >= '2025-11-01 00:00:00'::timestamp without time zone) AND (placed_at < '2025-11-02 00:00:00'::timestamp without time zone))
+               Buffers: shared read=4
+ Planning:
+   Buffers: shared hit=8 read=1
+ Planning Time: 0.086 ms
+ Execution Time: 0.032 ms
+(15 rows)
+
+ROLLBACK

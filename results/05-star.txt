@@ -1,0 +1,17 @@
+BEGIN
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 695
+INSERT 0 3
+INSERT 0 3
+INSERT 0 80000
+COMMIT
+    day     | category_name | units | sales_amount 
+------------+---------------+-------+--------------
+ 2025-01-01 | Накопители    |   102 |    428400.00
+ 2025-01-01 | Периферия     |   114 |    126700.00
+(2 rows)
+
